@@ -1,0 +1,455 @@
+/* GLOBAL */
+
+body{
+font-family: "Plus Jakarta Sans", sans-serif !important;
+display:flex;
+flex-direction: column;
+min-height: 100vh;
+background-color:#ffffff;
+}
+
+.container{
+flex:1;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.modern-navbar{
+background:#ffffff;
+border-bottom:1px solid #ebebeb;
+padding:14px 0;
+z-index:1000;
+}
+
+
+/* ================= LOGO ================= */
+
+.brand-logo{
+font-size:24px;
+font-weight:700;
+color:#FF385C;
+display:flex;
+align-items:center;
+gap:8px;
+text-decoration:none;
+}
+
+.brand-logo i{
+font-size:26px;
+color:#FF385C;
+}
+
+
+/* ================= SEARCH CONTAINER ================= */
+
+.search-container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+
+/* ================= SEARCH BAR ================= */
+
+.search-bar{
+display:flex;
+align-items:center;
+background:#fff;
+border:1px solid #dddddd;
+border-radius:40px;
+padding:8px 8px 8px 16px;
+width:100%;
+max-width:650px;
+transition:all .2s ease;
+}
+
+.search-bar:hover{
+box-shadow:0 6px 22px rgba(0,0,0,0.15);
+}
+
+
+/* ================= SEARCH SECTIONS ================= */
+
+.search-section{
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:6px 16px;
+border-radius:32px;
+transition:background .2s;
+}
+
+.search-section:hover{
+background:#f7f7f7;
+}
+
+
+/* ================= SEARCH TITLE ================= */
+
+.search-title{
+font-size:12px;
+font-weight:600;
+color:#222;
+}
+
+
+/* ================= INPUT ================= */
+
+.search-input{
+border:none;
+outline:none;
+font-size:14px;
+background:transparent;
+width:130px;
+color:#717171;
+}
+
+.search-input::placeholder{
+color:#717171;
+}
+
+
+/* ================= DIVIDER ================= */
+
+.divider{
+width:1px;
+height:28px;
+background:#dddddd;
+margin:0 6px;
+}
+
+
+/* ================= SEARCH BUTTON ================= */
+
+.search-btn{
+background:#ff385c;
+border:none;
+border-radius:50%;
+width:40px;
+height:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:14px;
+cursor:pointer;
+transition:.2s;
+}
+
+.search-btn:hover{
+transform:scale(1.08);
+box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+
+/* ================= HOST LINK ================= */
+
+.host-link{
+font-weight:500;
+color:#222;
+text-decoration:none;
+padding:8px 14px;
+border-radius:20px;
+transition:all .25s ease;
+}
+
+.host-link:hover{
+color:#FF385C;
+background:rgba(255,56,92,0.08);
+box-shadow:0 3px 10px rgba(255,56,92,0.25);
+}
+
+
+/* ================= GLOBE ================= */
+
+.globe-btn{
+border:none;
+background:transparent;
+font-size:18px;
+padding:8px;
+border-radius:50%;
+}
+
+.globe-btn:hover{
+background:#f7f7f7;
+}
+
+.globe-dropdown{
+width:220px;
+padding:10px 0;
+}
+
+
+/* ================= USER MENU ================= */
+
+.user-menu{
+display:flex;
+align-items:center;
+gap:10px;
+border:1px solid #dddddd;
+border-radius:30px;
+padding:6px 12px;
+background:white;
+transition:.2s;
+}
+
+.user-menu:hover{
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.dropdown-item:hover{
+background:#f7f7f7;
+}
+
+/* ================= GUEST DROPDOWN ================= */
+
+.guest-dropdown{
+position:absolute;
+background:white;
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+padding:20px;
+width:260px;
+display:none;
+top:75px;
+left:50%;
+transform:translateX(-50%);
+z-index:999;
+}
+
+.guest-dropdown.show{
+display:block;
+}
+
+.guest-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:16px;
+}
+
+.guest-row button{
+border:1px solid #ddd;
+background:white;
+border-radius:50%;
+width:32px;
+height:32px;
+cursor:pointer;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+.search-bar{
+max-width:420px;
+}
+
+}
+
+@media(max-width:768px){
+
+.search-bar{
+display:none;
+}
+
+}
+
+
+
+/* FOOTER */
+
+.f-info{
+text-align:center;
+height:8rem;
+background-color:#ebebeb;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand{
+width:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.f-info-links a{
+text-decoration:none;
+color:#222222;
+margin:0 0.5rem;
+}
+
+.f-info-links a:hover{
+text-decoration:underline;
+}
+
+.f-info-socials i{
+font-size:1.2rem;
+margin-right:1rem;
+cursor:pointer;
+}
+
+.f-info-socials i:hover{
+color:#fe424d;
+}
+
+
+/* LISTING CARDS */
+
+.listing-card{
+border:none !important;
+margin-bottom:2rem;
+transition:all 0.25s ease;
+}
+
+.card{
+border-radius:15px;
+overflow:hidden;
+}
+
+.card-img-top{
+border-radius:1rem !important;
+width:100% !important;
+object-fit:cover !important;
+}
+
+.card-body{
+padding:0.5rem !important;
+}
+
+.card-text p{
+font-weight:400 !important;
+}
+
+.listing-link{
+text-decoration:none;
+color:#222;
+}
+
+.card:hover{
+transform:scale(1.02);
+box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.listing-card img{
+transition: transform 0.3s ease;
+}
+
+.listing-card:hover img{
+transform: scale(1.05);
+}
+
+/* IMAGE OVERLAY */
+
+.card-img-overlay{
+opacity:0;
+transition:all 0.2s ease;
+}
+
+.card-img-overlay:hover{
+opacity:0.2;
+background-color:white;
+}
+
+
+/* BUTTONS */
+
+.add-btn{
+background-color:#fe424d !important;
+border:none !important;
+}
+
+.edit-btn{
+background-color:#fe424d !important;
+border:none !important;
+}
+
+.btn-dark{
+background-color:#222;
+border:none;
+}
+
+.btn-dark:hover{
+background-color:#000;
+}
+
+
+/* SHOW PAGE */
+
+.show-card{
+padding-left:0;
+padding-right:0;
+}
+
+.show-img{
+height:30vh;
+border-radius:15px;
+object-fit:cover;
+}
+
+.btns{
+display:flex;
+gap:10px;
+}
+
+h2{
+font-weight:700;
+}
+
+h3{
+font-weight:600;
+}
+
+
+/* MAP SECTION */
+
+.map-divider{
+opacity:0.15;
+margin-top:3rem;
+margin-bottom:3rem;
+}
+
+.map-wrapper{
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+#map{
+height:420px;
+width:100%;
+border-radius: 16px;
+}
+
+.map-section h3{
+font-weight:600;
+letter-spacing:0.2px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.navbar{
+height:auto;
+padding:0.5rem 1rem;
+}
+
+.show-img{
+height:25vh;
+}
+
+#map{
+height:350px;
+}
+
+}

@@ -1,0 +1,209 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4" style="max-width: 1000px;">
+
+  <!-- TITLE -->
+  <h2 class="mb-3 fw-bold"><%= listing.title %></h2>
+
+  <!-- IMAGE -->
+  <div class="card border-0 mb-4">
+    <img
+      src="<%= listing.image.url %>"
+      class="img-fluid rounded show-img"
+      alt="listing_image"
+      style="height:450px; object-fit:cover;"
+    />
+  </div>
+
+  <!-- OWNER + LOCATION -->
+  <div class="mb-3">
+    <h5>Hosted by <strong><%= listing.owner.username %></strong></h5>
+    <p class="text-muted mb-1">
+      <%= listing.location %>, <%= listing.country %>
+    </p>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="mb-4">
+    <p class="fs-5"><%= listing.description %></p>
+  </div>
+
+  <!-- PRICE -->
+  <h4 class="mb-4">
+    ₹ <%= Number(listing.price).toLocaleString("en-IN") %> / night
+  </h4>
+
+
+  <!-- EDIT DELETE BUTTONS -->
+  <% if (currUser && listing.owner._id.equals(currUser._id)) { %>
+
+    <div class="mb-4 d-flex gap-2">
+
+      <a
+        href="/listings/<%= listing._id %>/edit"
+        class="btn btn-dark"
+      >
+        Edit
+      </a>
+
+      <form
+        method="POST"
+        action="/listings/<%= listing._id %>?_method=DELETE"
+      >
+        <button class="btn btn-danger">
+          Delete
+        </button>
+      </form>
+
+    </div>
+
+    <hr class="my-4">
+
+  <% } %>
+
+
+  <!-- REVIEW FORM -->
+  <% if (currUser) { %>
+
+  <div class="mb-5">
+
+    <h4 class="mb-3">Leave a Review</h4>
+
+    <form
+      action="/listings/<%= listing._id %>/reviews"
+      method="POST"
+      class="needs-validation"
+      novalidate
+    >
+
+      <div class="mb-3">
+        <span class="form-label d-block mb-2">Rating</span>
+
+        <fieldset class="starability-slot">
+
+          <input type="radio" id="first-rate1" name="review[rating]" value="1" checked />
+          <label for="first-rate1">1 star</label>
+
+          <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+          <label for="first-rate2">2 stars</label>
+
+          <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+          <label for="first-rate3">3 stars</label>
+
+          <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+          <label for="first-rate4">4 stars</label>
+
+          <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+          <label for="first-rate5">5 stars</label>
+
+        </fieldset>
+      </div>
+
+
+      <div class="mb-3">
+        <label class="form-label">Comments</label>
+
+        <textarea
+          name="review[comment]"
+          class="form-control"
+          rows="4"
+          required
+        ></textarea>
+      </div>
+
+      <button class="btn btn-dark">
+        Submit Review
+      </button>
+
+    </form>
+
+  </div>
+
+  <% } %>
+
+
+ <!-- REVIEWS SECTION -->
+  <% if (listing.reviews && listing.reviews.length > 0) { %>
+
+  <hr>
+
+  <div class="mb-5">
+
+    <h3 class="mb-4">All Reviews</h3>
+
+    <div class="row">
+
+      <% for (let review of listing.reviews) { %>
+
+      <div class="col-md-6 mb-4">
+
+        <div class="card border-0 shadow-sm p-3 h-100">
+
+          <h6 class="fw-bold mb-2">
+            <%= review.author.username %>
+          </h6>
+
+          <div class="mb-2">
+            <% for(let i = 0; i < review.rating; i++) { %>
+              <span style="color:#ff385c;font-size:18px;">★</span>
+            <% } %>
+          </div>
+
+          <p class="text-muted mb-3">
+            <%= review.comment %>
+          </p>
+
+          <% if (currUser && review.author._id.equals(currUser._id)) { %>
+
+          <form
+            method="POST"
+            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+          >
+            <button class="btn btn-sm btn-outline-dark">
+              Delete
+            </button>
+          </form>
+
+          <% } %>
+
+        </div>
+
+      </div>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+  <% } %>
+
+
+<!-- MAP -->
+<% if (listing.geometry && listing.geometry.coordinates) { %>
+
+<hr class="my-5 map-divider">
+
+<div class="map-section mb-5">
+
+<h3 class="mb-4 fw-semibold">Where you'll be</h3>
+
+<div class="map-wrapper">
+
+<div
+id="map"
+data-token="<%= mapToken %>"
+data-lng="<%= listing.geometry.coordinates[0] %>"
+data-lat="<%= listing.geometry.coordinates[1] %>"
+></div>
+
+</div>
+
+</div>
+<!-- Load Mapbox FIRST -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+<script src="/js/map.js"></script>
+
+<% } %>
+
+</div>

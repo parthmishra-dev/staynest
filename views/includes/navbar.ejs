@@ -1,0 +1,211 @@
+<nav class="navbar navbar-expand-lg modern-navbar sticky-top">
+
+<div class="container-fluid px-4">
+
+<!-- LOGO -->
+<a class="navbar-brand brand-logo" href="/listings">
+<i class="fa-solid fa-compass"></i>
+Wanderlust
+</a>
+
+<!-- MOBILE TOGGLER -->
+<button 
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarContent"
+>
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarContent">
+
+
+<!-- SEARCH BAR -->
+<form class="search-container mx-auto d-none d-md-flex" action="/listings/search" method="GET">
+
+<div class="search-bar">
+
+<!-- WHERE -->
+<div class="search-section">
+<div class="search-text">
+<span class="search-title">Where</span>
+<input
+type="text"
+name="location"
+class="search-input"
+placeholder="Search destination"
+required
+>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHEN -->
+<div class="search-section">
+<div class="search-text">
+<span class="search-title">When</span>
+<input
+type="text"
+name="checkin"
+class="search-input"
+placeholder="Add dates"
+>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHO -->
+<div class="search-section">
+<div class="search-text">
+<span class="search-title">Who</span>
+<input
+type="text"
+name="guests"
+id="guestInput"
+class="search-input"
+placeholder="Add guests"
+readonly
+>
+</div>
+</div>
+
+<button class="search-btn" type="submit">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+
+</div>
+
+</form>
+
+
+
+<!-- RIGHT MENU -->
+<div class="d-flex align-items-center gap-3 ms-lg-auto">
+
+<% if(currUser){ %>
+<a class="nav-link host-link" href="/listings/new">
+<b>Become a host</b>
+</a>
+<% } %>
+
+
+<!-- GLOBE -->
+<div class="dropdown">
+
+<button
+class="btn globe-btn dropdown-toggle"
+type="button"
+data-bs-toggle="dropdown"
+>
+<i class="fa-solid fa-globe"></i>
+</button>
+
+<ul class="dropdown-menu dropdown-menu-end globe-dropdown">
+
+<li class="dropdown-header">
+Language & Region
+</li>
+
+<li><a class="dropdown-item" href="#">English</a></li>
+<li><a class="dropdown-item" href="#">Hindi</a></li>
+<li><a class="dropdown-item" href="#">Français</a></li>
+
+<li><hr class="dropdown-divider"></li>
+
+<li class="dropdown-header">
+Currency
+</li>
+
+<li><a class="dropdown-item" href="#">₹ INR</a></li>
+<li><a class="dropdown-item" href="#">$ USD</a></li>
+<li><a class="dropdown-item" href="#">€ EUR</a></li>
+
+</ul>
+
+</div>
+
+
+<!-- USER MENU -->
+<div class="dropdown">
+
+<button
+class="btn user-menu dropdown-toggle"
+type="button"
+data-bs-toggle="dropdown"
+>
+
+<i class="fa-solid fa-bars"></i>
+<i class="fa-solid fa-user"></i>
+
+</button>
+
+<ul class="dropdown-menu dropdown-menu-end">
+
+<% if(!currUser){ %>
+
+<li>
+<a class="dropdown-item" href="/signup"><b>Sign up</b></a>
+</li>
+
+<li>
+<a class="dropdown-item" href="/login"><b>Log in</b></a>
+</li>
+
+<% } else { %>
+
+<li>
+<a class="dropdown-item" href="/logout">
+<b>Log out</b>
+</a>
+</li>
+
+<% } %>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- GUEST DROPDOWN -->
+<div class="guest-dropdown" id="guestDropdown">
+
+<div class="guest-row">
+<span>Adults</span>
+<div>
+<button onclick="updateGuest('adult',-1)">-</button>
+<span id="adultCount">0</span>
+<button onclick="updateGuest('adult',1)">+</button>
+</div>
+</div>
+
+<div class="guest-row">
+<span>Children</span>
+<div>
+<button onclick="updateGuest('child',-1)">-</button>
+<span id="childCount">0</span>
+<button onclick="updateGuest('child',1)">+</button>
+</div>
+</div>
+
+<div class="guest-row">
+<span>Pets</span>
+<div>
+<button onclick="updateGuest('pet',-1)">-</button>
+<span id="petCount">0</span>
+<button onclick="updateGuest('pet',1)">+</button>
+</div>
+</div>
+
+</div>
+
+</nav>
