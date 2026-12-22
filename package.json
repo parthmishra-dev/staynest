@@ -1,13 +1,14 @@
 {
-  "name": "airbnb-wanderlust",
+  "name": "staynest",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Full-stack property listing app built with Node.js, Express, MongoDB, EJS, Passport, Cloudinary and Mapbox",
+  "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["nodejs", "express", "mongodb", "ejs", "passport", "cloudinary", "mapbox"],
+  "author": "Parth Mishra",
   "license": "ISC",
   "dependencies": {
     "@mapbox/mapbox-sdk": "^0.16.2",
