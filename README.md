@@ -66,7 +66,12 @@ Then open http://localhost:8080 in your browser.
 
 ## Screenshots
 
-_Screenshots to be added._
+
+![StayNest 1](docs/screenshots/Screenshot_2026-12-22_174853.png)
+
+![StayNest 2](docs/screenshots/Screenshot_2026-12-22_175516.png)
+
+![StayNest 3](docs/screenshots/Screenshot_2026-12-22_175547.png)
 
 ## Testing
 
@@ -77,3 +82,6 @@ npm test
 ```
 
 This runs 5 Joi schema tests covering listing validation.
+
+
+
