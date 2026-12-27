@@ -62,7 +62,7 @@ Then open http://localhost:8080 in your browser.
 
 **Parth Mishra** - B.Tech CSE, SRM Institute of Science and Technology (2027)
 - GitHub: https://github.com/parthmishra-dev
-- LinkedIn: https://www.linkedin.com/in/parth-mishra-41968034a
+- LinkedIn: https://www.linkedin.com/in/parth-mishra-dev
 
 ## Screenshots
 
