@@ -1,6 +1,14 @@
 # StayNest
 
+![CI](https://github.com/parthmishra-dev/staynest/actions/workflows/ci.yml/badge.svg)
+
+![StayNest home page](docs/screenshots/home.png)
+
 A full-stack property listing web application built with Node.js, Express, MongoDB and EJS. Users can sign up, log in, create and manage property listings with images, view listing locations on a map, and leave reviews.
+
+![StayNest listing page](docs/screenshots/listing.png)
+
+> Live demo: not deployed yet — it needs MongoDB, Cloudinary and Mapbox credentials, so no public demo link is claimed.
 
 ## Features
 
@@ -13,6 +21,29 @@ A full-stack property listing web application built with Node.js, Express, Mongo
 - Flash messages for user feedback
 - MVC architecture: models, views, controllers and routes
 
+## Architecture
+
+```text
+Browser (EJS views + public assets)
+        |
+Express app (app.js) -> routes/ -> controllers/ -> models/ (Mongoose) -> MongoDB
+        |-> Passport.js sessions (auth) + owner/author checks in middleware.js
+        |-> Multer + Cloudinary (listing images, cloudconfig.js)
+        |-> Mapbox SDK (geocoding + maps)
+        |-> Joi schema.js (server-side validation)
+```
+
+| Folder | Responsibility |
+| --- | --- |
+| `routes/` | URL routing for listings, reviews and users |
+| `controllers/` | Request handling / business logic |
+| `models/` | Mongoose schemas (listing, review, user) |
+| `views/` | EJS templates with ejs-mate layouts |
+| `public/` | Static CSS/JS |
+| `utils/` | Helpers such as custom error handling |
+| `init/` | Database seed data |
+| `test/` | Tests run in CI |
+
 ## Tech Stack
 
 - **Backend:** Node.js, Express.js
@@ -22,66 +53,28 @@ A full-stack property listing web application built with Node.js, Express, Mongo
 - **Image storage:** Cloudinary via multer-storage-cloudinary
 - **Maps:** Mapbox SDK
 - **Validation:** Joi
+- **CI:** GitHub Actions
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js installed
-- MongoDB running locally (default: mongodb://127.0.0.1:27017)
+- MongoDB running locally (default: `mongodb://127.0.0.1:27017`) or an Atlas URI
 - A Cloudinary account (for image uploads)
 - A Mapbox account (for maps)
 
-### Installation
+```bash
+git clone https://github.com/parthmishra-dev/staynest.git
+cd staynest
+npm install
+cp .env.example .env   # fill in MongoDB, Cloudinary, Mapbox and session values; never commit .env
+node init/index.js     # optional: seed sample listings
+node app.js
+```
 
-    git clone https://github.com/parthmishra-dev/staynest.git
-    cd staynest
-    npm install
-
-### Environment Variables
-
-Create a .env file in the project root (see .env.example):
-
-    CLOUD_NAME=your_cloudinary_cloud_name
-    CLOUD_API_KEY=your_cloudinary_api_key
-    CLOUD_API_SECRET=your_cloudinary_api_secret
-    MAP_TOKEN=your_mapbox_token
-    SECRET=a_long_random_session_secret
-
-### Seed the Database (optional)
-
-    node init/index.js
-
-### Run the App
-
-    node app.js
-
-Then open http://localhost:8080 in your browser.
+Then open http://localhost:8080 (or the port configured in your environment).
 
 ## Author
 
-**Parth Mishra** - B.Tech CSE, SRM Institute of Science and Technology (2027)
-- GitHub: https://github.com/parthmishra-dev
-- LinkedIn: https://www.linkedin.com/in/parth-mishra-dev
-
-## Screenshots
-
-
-![StayNest 1](docs/screenshots/Screenshot_2026-12-22_174853.png)
-
-![StayNest 2](docs/screenshots/Screenshot_2026-12-22_175516.png)
-
-![StayNest 3](docs/screenshots/Screenshot_2026-12-22_175547.png)
-
-## Testing
-
-Run the test suite with:
-
-```bash
-npm test
-```
-
-This runs 5 Joi schema tests covering listing validation.
-
-
-
+Parth Mishra — https://github.com/parthmishra-dev
